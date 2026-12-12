@@ -24,6 +24,30 @@
           "value": "这一猜想询问强自依赖分量中的各坐标能否仅凭各自的增长率获得纯指数下界。"
         }
       },
+      "review": {
+        "boundary_cases": "One leaf is the seed case, one dimension is allowed, and the component witness may use the same index in any of its three positions.",
+        "correspondence": {
+          "conclusion": "A single positive multiplicative constant gives a lower bound by the coordinate growth rate to the leaf count power for all positive leaf counts.",
+          "correspondence": "Finite indexing reindexes the paper’s coordinates, full ordered binary trees encode bracketings, and the limit clause selects the same unique coordinate growth rate.",
+          "definitions": "It follows Bui’s bilinear evaluation, coordinate maximum, output-to-input dependency graph, strongly self-dependent component and coordinate growth rate.",
+          "hypotheses": "The dimension is positive, the seed is strictly positive in every coordinate, the coefficients are nonnegative and the chosen coordinate belongs to a strongly self-dependent component.",
+          "reviewer": "site-review-s9gKb-QT4PWvSAuQIOd3dilWxqn5w51yVtsCIici9ro",
+          "scope": "The target asks the pure exponential lower-bound question for all coordinates of the components described in Definition Three of the paper.",
+          "source_statement": "The target formalizes Vuong Bui’s unnumbered conjecture immediately before Theorem Five on printed page thirteen of version four."
+        },
+        "dependencies": "The source definitions are in section two and Definition Three. Proposition One and Remark One relate coordinates in a component, and Remark One gives existence of their rate.",
+        "domains": "The dimensions and leaf counts are natural numbers with positivity guards. Seeds, coefficients, maxima, rates and bound constants are real.",
+        "evidence": {
+          "audit_sha256": "278243c890869958493d80125f2b2137a69577dbbeef1180df5e7dcf6121b723",
+          "owner_pull_request": 1,
+          "proposal_sha256": "21d93d0b5afb54cde9d00e510dbfec264bbdcc82ce80cda494d909d17945f2a8"
+        },
+        "nonvacuity": "A one dimensional system with seed and coefficient both one has a strongly self-dependent coordinate and an evaluation for every positive count.",
+        "preparer": "site-publication-8111798978dad2c529c8bbe132abfd193b8815b1",
+        "reviewer": "site-review-s9gKb-QT4PWvSAuQIOd3dilWxqn5w51yVtsCIici9ro",
+        "source_sha256": "cfabe1432e3402c56c86ca55482f1e4a7e2c583c3431fc4bd38ef7dcded76524",
+        "target_digest": "14cf77895437cc0cc8a0005f28edfd52acd338d42117471cb943eeb7f6a3a5f2"
+      },
       "source": {
         "authors": [
           "Vuong Bui"
@@ -34,7 +58,7 @@
         "revision": "8111798978dad2c529c8bbe132abfd193b8815b1",
         "sha256": "cfabe1432e3402c56c86ca55482f1e4a7e2c583c3431fc4bd38ef7dcded76524"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "14cf77895437cc0cc8a0005f28edfd52acd338d42117471cb943eeb7f6a3a5f2"
     }
   }
