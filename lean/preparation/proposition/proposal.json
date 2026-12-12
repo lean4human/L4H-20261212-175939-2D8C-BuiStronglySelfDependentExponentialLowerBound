@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 1$ be an integer, let $s\\in\\mathbb R^d$ have strictly positive entries, and let $\\ast$ be the bilinear map on $\\mathbb R^d$ with coefficients $c^{(k)}_{ij}\\ge 0$ given by\n$$\n(x\\ast y)_k=\\sum_{i=1}^d\\sum_{j=1}^d c^{(k)}_{ij}x_i y_j.\n$$",
+      "id": "system-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (coeff : Fin d → Fin d → Fin d → ℝ) (seed : Fin d → ℝ),\n    0 < d → (∀ k, 0 < seed k) → (∀ k i j, 0 ≤ coeff k i j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d\\ge 1$ be an integer, let $s\\in\\mathbb R^d$ have strictly positive entries, and let $\\ast$ be the bilinear map on $\\mathbb R^d$ with coefficients $c^{(k)}_{ij}\\ge 0$ given by\n$$\n(x\\ast y)_k=\\sum_{i=1}^d\\sum_{j=1}^d c^{(k)}_{ij}x_i y_j.\n$$\nFor each integer $n\\ge 1$, place $s$ at every leaf of a rooted ordered full binary tree with $n$ leaves. At each internal vertex, apply $\\ast$ to the left and right child values in that order.",
+      "id": "ordered-tree-evaluation",
+      "lean_fragment": "noncomputable def buiEvaluate {d : ℕ} (coeff : Fin d → Fin d → Fin d → ℝ)\n    (seed : Fin d → ℝ) : BinaryTree Unit → Fin d → ℝ\n  | .nil => seed\n  | .node _ left right => fun k =>\n      ∑ i : Fin d, ∑ j : Fin d,\n        coeff k i j * buiEvaluate coeff seed left i * buiEvaluate coeff seed right j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $g_k(n)$ be the maximum of the $k$-th root coordinate over all such trees.",
+      "id": "coordinate-maximum",
+      "lean_fragment": "noncomputable def buiCoordinateMaximum {d : ℕ} (coeff : Fin d → Fin d → Fin d → ℝ)\n    (seed : Fin d → ℝ) (k : Fin d) (n : ℕ) : ℝ :=\n  sSup {value : ℝ | ∃ tree : BinaryTree Unit,\n    tree.numLeaves = n ∧ buiEvaluate coeff seed tree k = value}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The dependency graph has the coordinates as vertices and an edge $u\\to v$ if some $w$ satisfies $c^{(u)}_{vw}>0$ or $c^{(u)}_{wv}>0$. A strongly connected component $C$ is strongly self-dependent if there are $u,i,j\\in C$ with $c^{(u)}_{ij}>0$. These three indices may coincide.",
+      "id": "strong-component",
+      "lean_fragment": "def buiDependencyEdge {d : ℕ} (coeff : Fin d → Fin d → Fin d → ℝ)\n    (k i : Fin d) : Prop :=\n  ∃ j : Fin d, 0 < coeff k i j ∨ 0 < coeff k j i\n\n/-- Two vertices are in the same component if each is reachable from the other. -/\ndef buiSameComponent {d : ℕ} (coeff : Fin d → Fin d → Fin d → ℝ)\n    (k i : Fin d) : Prop :=\n  Relation.ReflTransGen (buiDependencyEdge coeff) k i ∧\n    Relation.ReflTransGen (buiDependencyEdge coeff) i k\n\n/-- The component of `k` contains the output and both inputs of a positive term. -/\ndef buiStronglySelfDependent {d : ℕ} (coeff : Fin d → Fin d → Fin d → ℝ)\n    (k : Fin d) : Prop :=\n  ∃ output i j : Fin d, buiSameComponent coeff k output ∧\n    buiSameComponent coeff k i ∧ buiSameComponent coeff k j ∧ 0 < coeff output i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coordinate growth rate is $\\lambda_k=\\lim_{n\\to\\infty} g_k(n)^{1/n}$, whose existence is established in Remark One of the paper.",
+      "id": "coordinate-rate",
+      "lean_fragment": "      ∃ rate : ℝ,\n        Tendsto (fun n : ℕ =>\n          Real.rpow (buiCoordinateMaximum coeff seed k (n + 1)) (1 / ((n : ℝ) + 1)))\n          atTop (𝓝 rate) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every system below and each coordinate $k$ whose strongly connected component is strongly self-dependent, does there exist a constant $a_k>0$, depending on the system and on $k$, such that\n\n$$\ng_k(n)\\ge a_k\\lambda_k^{\\,n} \\qquad \\text{for every integer } n\\ge 1?\n$$",
+      "id": "lower-bound",
+      "lean_fragment": "    ∀ k : Fin d, buiStronglySelfDependent coeff k →\n      ∃ rate : ℝ,\n        Tendsto (fun n : ℕ =>\n          Real.rpow (buiCoordinateMaximum coeff seed k (n + 1)) (1 / ((n : ℝ) + 1)))\n          atTop (𝓝 rate) ∧\n        ∃ a : ℝ, 0 < a ∧ ∀ n : ℕ, 0 < n →\n          a * rate ^ n ≤ buiCoordinateMaximum coeff seed k n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8111798978dad2c529c8bbe132abfd193b8815b1",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the system, the coordinate and its growth rate explicitly, then asks for a positive factor that may depend on the system and the coordinate and is uniform over the leaf count.",
+      "credit": "Vuong Bui posed this conjecture in section four, subsection one of Growth of Bilinear Maps Two, Bounds and Orders. His Theorem Five establishes a lower bound with an additional polynomial factor.",
+      "motivation": "The coordinate growth rate records the asymptotic exponential scale. Bui asks whether a fixed positive multiple of that scale bounds each coordinate maximum from below at every positive leaf count in a strongly self-dependent component.",
+      "statement": "For every system below and each coordinate $k$ whose strongly connected component is strongly self-dependent, does there exist a constant $a_k>0$, depending on the system and on $k$, such that\n\n$$\ng_k(n)\\ge a_k\\lambda_k^{\\,n} \\qquad \\text{for every integer } n\\ge 1?\n$$",
+      "title": "Bui’s conjectured exponential lower bound for strongly self-dependent coordinates"
+    },
+    "zh": {
+      "contribution": "命题明确量化双线性系统和所属分量强自依赖的坐标，以坐标最大值的根序列极限定义增长率，并要求对所有正叶数适用同一个正因子。",
+      "credit": "Vuong Bui 在《双线性映射的增长（二）：界与阶》第四节第一小节提出这项猜想。Bui 的定理五给出带额外多项式因子的下界。",
+      "motivation": "坐标增长率给出坐标最大值的渐近指数尺度。Bui 追问强自依赖分量中的每个坐标能否在所有正叶数下，由该尺度的一个固定正倍数从下方控制。",
+      "statement": "对下述每个系统、每个所属强连通分量为强自依赖的坐标 $k$，是否都存在可以依赖该系统和 $k$ 的常数 $a_k>0$，使得对每个整数 $n\\ge 1$ 都有\n$$\ng_k(n)\\ge a_k\\lambda_k^{\\,n}\\,?\n$$",
+      "title": "Bui 的强自依赖坐标指数下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-175939-2D8C-BuiStronglySelfDependentExponentialLowerBound",
+  "review_scope": {
+    "boundary_cases": "One leaf is the seed case, one dimension is allowed, and the component witness may use the same index in any of its three positions.",
+    "correspondence": {
+      "conclusion": "A single positive multiplicative constant gives a lower bound by the coordinate growth rate to the leaf count power for all positive leaf counts.",
+      "correspondence": "Finite indexing reindexes the paper’s coordinates, full ordered binary trees encode bracketings, and the limit clause selects the same unique coordinate growth rate.",
+      "definitions": "It follows Bui’s bilinear evaluation, coordinate maximum, output-to-input dependency graph, strongly self-dependent component and coordinate growth rate.",
+      "hypotheses": "The dimension is positive, the seed is strictly positive in every coordinate, the coefficients are nonnegative and the chosen coordinate belongs to a strongly self-dependent component.",
+      "reviewer": "site-review-s9gKb-QT4PWvSAuQIOd3dilWxqn5w51yVtsCIici9ro",
+      "scope": "The target asks the pure exponential lower-bound question for all coordinates of the components described in Definition Three of the paper.",
+      "source_statement": "The target formalizes Vuong Bui’s unnumbered conjecture immediately before Theorem Five on printed page thirteen of version four."
+    },
+    "dependencies": "The source definitions are in section two and Definition Three. Proposition One and Remark One relate coordinates in a component, and Remark One gives existence of their rate.",
+    "domains": "The dimensions and leaf counts are natural numbers with positivity guards. Seeds, coefficients, maxima, rates and bound constants are real.",
+    "nonvacuity": "A one dimensional system with seed and coefficient both one has a strongly self-dependent coordinate and an evaluation for every positive count.",
+    "preparer": "site-publication-8111798978dad2c529c8bbe132abfd193b8815b1",
+    "reviewer": "site-review-s9gKb-QT4PWvSAuQIOd3dilWxqn5w51yVtsCIici9ro",
+    "source_sha256": "cfabe1432e3402c56c86ca55482f1e4a7e2c583c3431fc4bd38ef7dcded76524",
+    "target_digest": "14cf77895437cc0cc8a0005f28edfd52acd338d42117471cb943eeb7f6a3a5f2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vuong Bui"
+    ],
+    "locator": "Section Four, subsection One, printed page thirteen, the unnumbered conjecture immediately before Theorem Five.",
+    "path": "README.md",
+    "prior_credit": "Vuong Bui poses the conjecture and proves a lower bound with a polynomial factor in Theorem Five.",
+    "revision": "8111798978dad2c529c8bbe132abfd193b8815b1",
+    "sha256": "cfabe1432e3402c56c86ca55482f1e4a7e2c583c3431fc4bd38ef7dcded76524"
+  },
+  "source_digest": "cfabe1432e3402c56c86ca55482f1e4a7e2c583c3431fc4bd38ef7dcded76524",
+  "sources": {
+    "README.md": {
+      "sha256": "cfabe1432e3402c56c86ca55482f1e4a7e2c583c3431fc4bd38ef7dcded76524"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Topology\nopen scoped BigOperators\n\n/-- `BinaryTree.nil` is one leaf. An internal node applies the bilinear map\n    to the values of its left and right subtrees. -/\nnoncomputable def buiEvaluate {d : ℕ} (coeff : Fin d → Fin d → Fin d → ℝ)\n    (seed : Fin d → ℝ) : BinaryTree Unit → Fin d → ℝ\n  | .nil => seed\n  | .node _ left right => fun k =>\n      ∑ i : Fin d, ∑ j : Fin d,\n        coeff k i j * buiEvaluate coeff seed left i * buiEvaluate coeff seed right j\n\n/-- An output vertex points to each input coordinate of a positive term. -/\ndef buiDependencyEdge {d : ℕ} (coeff : Fin d → Fin d → Fin d → ℝ)\n    (k i : Fin d) : Prop :=\n  ∃ j : Fin d, 0 < coeff k i j ∨ 0 < coeff k j i\n\n/-- Two vertices are in the same component if each is reachable from the other. -/\ndef buiSameComponent {d : ℕ} (coeff : Fin d → Fin d → Fin d → ℝ)\n    (k i : Fin d) : Prop :=\n  Relation.ReflTransGen (buiDependencyEdge coeff) k i ∧\n    Relation.ReflTransGen (buiDependencyEdge coeff) i k\n\n/-- The component of `k` contains the output and both inputs of a positive term. -/\ndef buiStronglySelfDependent {d : ℕ} (coeff : Fin d → Fin d → Fin d → ℝ)\n    (k : Fin d) : Prop :=\n  ∃ output i j : Fin d, buiSameComponent coeff k output ∧\n    buiSameComponent coeff k i ∧ buiSameComponent coeff k j ∧ 0 < coeff output i j\n\n/-- For positive `n`, the set of values is finite and nonempty, so its supremum\n    is the maximum over all bracketings at coordinate `k`. -/\nnoncomputable def buiCoordinateMaximum {d : ℕ} (coeff : Fin d → Fin d → Fin d → ℝ)\n    (seed : Fin d → ℝ) (k : Fin d) (n : ℕ) : ℝ :=\n  sSup {value : ℝ | ∃ tree : BinaryTree Unit,\n    tree.numLeaves = n ∧ buiEvaluate coeff seed tree k = value}\n\n/-- Bui's conjectured exponential lower bound in Section Four, subsection One. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (coeff : Fin d → Fin d → Fin d → ℝ) (seed : Fin d → ℝ),\n    0 < d → (∀ k, 0 < seed k) → (∀ k i j, 0 ≤ coeff k i j) →\n    ∀ k : Fin d, buiStronglySelfDependent coeff k →\n      ∃ rate : ℝ,\n        Tendsto (fun n : ℕ =>\n          Real.rpow (buiCoordinateMaximum coeff seed k (n + 1)) (1 / ((n : ℝ) + 1)))\n          atTop (𝓝 rate) ∧\n        ∃ a : ℝ, 0 < a ∧ ∀ n : ℕ, 0 < n →\n          a * rate ^ n ≤ buiCoordinateMaximum coeff seed k n\n",
+    "state": "preparing",
+    "target_digest": "14cf77895437cc0cc8a0005f28edfd52acd338d42117471cb943eeb7f6a3a5f2"
+  },
+  "target_id": "proposition"
+}

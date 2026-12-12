@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included, dimension zero is excluded, and seed entries equal to zero are outside the stated domain.",
+      "clause": "system-domain",
+      "conclusion": "The source and Lean both ask for the bound for every system in this domain, with the dependence of later witnesses on the system retained.",
+      "definitions": "The finite index type reindexes the paper’s coordinate range, and the three coefficient arguments give the output, left input and right input in that order.",
+      "dependencies": "The real coefficient and seed types and their order express the assumptions used by the recursive tree evaluation.",
+      "hypotheses": "Positive dimension and strict positivity of every seed entry are required. Each coefficient is allowed to be zero and must be nonnegative.",
+      "nonvacuity": "A one dimensional system with seed entry one and coefficient one satisfies these hypotheses and supplies an admissible strongly self-dependent coordinate.",
+      "quantifiers": "The dimension, coefficient tensor and seed vector are universally quantified before any coordinate or bound is chosen.",
+      "scope_and_credit": "The hypotheses come from section two of Bui’s version four and apply throughout the conjecture in section four, subsection one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One leaf gives the seed with zero product calls. A full ordered tree with a positive larger leaf count has one fewer product calls than leaves.",
+      "clause": "ordered-tree-evaluation",
+      "conclusion": "Every ordered bracketing evaluates to its root vector in the paper’s recursively constructed set, and every element of that set arises from a bracketing.",
+      "definitions": "A constructor without children evaluates to the seed. At a binary node the coefficient weights the product of the left child coordinate at the first input index and the right child coordinate at the second input index.",
+      "dependencies": "The tree constructors supply the ordered children. The finite sums range over the same coordinate indices as Bui’s bilinear map.",
+      "hypotheses": "All leaf labels have the same value given by the positive seed. The internal node rule uses the given nonnegative tensor.",
+      "nonvacuity": "The single leaf and the trees formed by successively adjoining one leaf give admissible bracketings for each positive count.",
+      "quantifiers": "The recursion computes every output coordinate at each internal node, summing over all ordered pairs of input coordinates.",
+      "scope_and_credit": "Section two gives the product and the recursion for the set of outcomes. Lean encodes the ordering without a commutativity assumption.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one leaf this maximum is the corresponding seed entry. The limit sequence and the bound both use positive leaf counts.",
+      "clause": "coordinate-maximum",
+      "conclusion": "The resulting real number is the paper’s coordinate maximum, which is the right side of the Lean lower-bound inequality.",
+      "definitions": "The set is the image of the eligible trees under evaluation in the chosen coordinate. Its real supremum is its attained maximum.",
+      "dependencies": "The set comprehension uses the exact leaf count and recursive evaluation. The supremum on the reals agrees with a finite nonempty maximum.",
+      "hypotheses": "Each positive count has at least one comb and finitely many ordered full tree shapes. Unit internal labels preserve this finiteness.",
+      "nonvacuity": "Finiteness and the existence of a comb ensure that the maximum is attained for every positive leaf count used in the target.",
+      "quantifiers": "For a fixed coordinate and fixed positive leaf count, the values range over all trees with exactly that count.",
+      "scope_and_credit": "Bui defines the coordinate maximum in section two on printed page five. The global maximum over coordinates belongs to the separate Question One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reflexive reachability handles singleton components. A positive coefficient with all three indices at the singleton suffices.",
+      "clause": "strong-component",
+      "conclusion": "The Lean predicate selects exactly the coordinates in the strongly self-dependent components of Bui’s Definition Three.",
+      "definitions": "An edge runs from an output to either input of a positive coefficient. Mutual reachability defines membership in the same strongly connected component.",
+      "dependencies": "Both directions of reflexive transitive closure are applied to the directed graph defined by the coefficient tensor.",
+      "hypotheses": "The coefficient nonnegativity assumption equates the paper’s nonzero edge test with the strict positivity test. The three witness indices may repeat.",
+      "nonvacuity": "The single coordinate example with coefficient one yields a witness with all three indices equal and satisfies the selected component condition.",
+      "quantifiers": "The target treats every coordinate whose component has a witness. There exist an output and two input indices in that same component.",
+      "scope_and_credit": "The graph comes from section two and the witness criterion from Definition Three. Remark One relates all coordinates of a component by constant factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first term uses leaf count one and exponent one. The shift avoids division by zero and preserves the limit at infinity.",
+      "clause": "coordinate-rate",
+      "conclusion": "Convergence determines the rate uniquely and identifies it with the growth rate used in the ensuing lower-bound inequality.",
+      "definitions": "The sequence takes each coordinate maximum to the real power given by the reciprocal of its positive integer leaf count. Shifting the natural index by one enumerates those counts.",
+      "dependencies": "Remark One supplies existence in the stated domain. The real topology supplies uniqueness and the target records convergence explicitly.",
+      "hypotheses": "With nonnegative coefficients and a strictly positive seed, every evaluated coordinate is nonnegative, so real powers give the intended roots.",
+      "nonvacuity": "The constant unit example has all coordinate maxima equal to one, so its sequence has a real limit and provides a concrete admissible rate.",
+      "quantifiers": "For each eligible coordinate the target existentially binds a real rate, with the limit taken over an unbounded sequence of positive leaf counts.",
+      "scope_and_credit": "The coordinate rate is defined in Remark One on printed page six. The conjecture uses that same rate for the chosen coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assertion includes the one leaf case and every larger positive count. At one leaf the right side is the chosen seed entry.",
+      "clause": "lower-bound",
+      "conclusion": "The Lean inequality places the exponential expression on the left and the coordinate maximum on the right, giving the source’s lower-bound direction.",
+      "definitions": "The lower bound uses the coordinate growth rate to the natural leaf count power, multiplied by the one positive constant.",
+      "dependencies": "The same coordinate maximum and convergence witness enter the inequality. The uniqueness of the limit identifies the exponential base with Bui’s rate.",
+      "hypotheses": "The coefficient tensor, seed and strongly self-dependent component conditions are exactly the assumptions of the frozen lower-bound claim.",
+      "nonvacuity": "The unit seed and unit coefficient system supplies an eligible component and admits the constant one in every leaf count.",
+      "quantifiers": "After the system and eligible coordinate are fixed, a positive constant is chosen before quantifying over every positive integer leaf count.",
+      "scope_and_credit": "The conjecture is Bui’s direct question on printed page thirteen. Theorem Five supplies a polynomially corrected lower bound, and Theorem Six deals with weakly self-dependent components.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "21d93d0b5afb54cde9d00e510dbfec264bbdcc82ce80cda494d909d17945f2a8",
+  "repository": "lean4human/L4H-20261212-175939-2D8C-BuiStronglySelfDependentExponentialLowerBound",
+  "reviewer_operation": "site-review-s9gKb-QT4PWvSAuQIOd3dilWxqn5w51yVtsCIici9ro",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the whole conjecture in section four, subsection one of Bui’s version four. They account for the system domain, the complete ordered evaluation recursion, the coordinate maximum, the dependency and component tests, the unique growth rate and the uniform lower-bound quantifier. The original passage and Definition Three fix the scope, and Remark One supports the explicit convergence clause.",
+  "source_digest": "cfabe1432e3402c56c86ca55482f1e4a7e2c583c3431fc4bd38ef7dcded76524",
+  "target_id": "proposition"
+}
